@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helados Jamar - Registro</title>
+    <style>
+        :root {
+            --azul-fuerte: #27A3F5;
+            --rosa-pastel: #FA8F9B;
+            --azul-claro: #BBE0FC;
+            --azul-oscuro: #0B3C5D;
+            --blanco: #ffffff;
+            --texto-cuerpo: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--azul-claro) 0%, #d0e9ff 100%);
+            color: var(--texto-cuerpo);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- FONDO ANIMADO DE COPOS DE NIEVE --- */
+        .snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.5em;
+            user-select: none;
+            animation: fall linear infinite;
+        }
+
+        .snowflake:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; font-size: 1.2rem; }
+        .snowflake:nth-child(2) { left: 25%; animation-duration: 12s; animation-delay: 2s; font-size: 1.8rem; opacity: 0.6; }
+        .snowflake:nth-child(3) { left: 40%; animation-duration: 10s; animation-delay: 1s; font-size: 1.4rem; }
+        .snowflake:nth-child(4) { left: 55%; animation-duration: 14s; animation-delay: 4s; font-size: 2rem; opacity: 0.7; }
+        .snowflake:nth-child(5) { left: 70%; animation-duration: 9s; animation-delay: 3s; font-size: 1.1rem; }
+        .snowflake:nth-child(6) { left: 85%; animation-duration: 11s; animation-delay: 0.5s; font-size: 1.6rem; }
+        .snowflake:nth-child(7) { left: 95%; animation-duration: 13s; animation-delay: 5s; font-size: 1.3rem; opacity: 0.5; }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .container {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 650px;
+            padding: 35px;
+            box-shadow: 0 20px 40px rgba(11, 60, 93, 0.15);
+            border: 2px solid var(--azul-fuerte);
+        }
+
+        /* --- ISOLOGO ENCERRADO (BRANDING) --- */
+        .brand-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .logo-encerrado {
+            width: 135px;
+            height: 135px;
+            border-radius: 50%;
+            background: var(--blanco);
+            border: 5px solid var(--azul-oscuro);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(11, 60, 93, 0.2);
+            position: relative;
+            padding: 10px;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+            line-height: 1;
+            margin-bottom: 4px;
+            animation: spin 12s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .logo-text {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--azul-oscuro);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        .brand-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--azul-oscuro);
+            margin-top: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        /* --- FORMULARIO Y ENTRADAS --- */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: var(--azul-oscuro);
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 16px;
+            font-size: 22px;
+            border: 2px solid var(--azul-oscuro);
+            background: var(--blanco);
+            border-radius: 14px;
+            outline: none;
+            transition: all 0.25s ease;
+            text-align: center;
+            font-weight: 700;
+            color: var(--azul-oscuro);
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--azul-fuerte);
+            box-shadow: 0 0 0 4px rgba(39, 163, 245, 0.25);
+        }
+
+        /* Tarjetas de información dinámica */
+        .info-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: rgba(235, 245, 255, 0.9);
+            padding: 14px;
+            border-radius: 14px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--azul-oscuro);
+            border: 2px solid var(--azul-claro);
+        }
+
+        .card span {
+            display: block;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--azul-fuerte);
+            margin-top: 4px;
+        }
+
+        .card.active-mayoreo span {
+            color: #d946ef; 
+        }
+
+        button {
+            width: 100%;
+            background: var(--azul-oscuro);
+            color: var(--blanco);
+            border: none;
+            padding: 18px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 15px rgba(11, 60, 93, 0.3);
+        }
+
+        button:hover {
+            background: #114b73;
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        /* --- HISTORIAL / REGISTROS --- */
+        .history-section {
+            margin-top: 32px;
+            border-top: 2px solid var(--azul-oscuro);
+            padding-top: 24px;
+        }
+
+        .history-section h3 {
+            font-size: 18px;
+            margin-bottom: 14px;
+            font-weight: 800;
+            color: var(--azul-oscuro);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            max-height: 260px;
+            border-radius: 12px;
+            border: 2px solid var(--azul-oscuro);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            background: var(--blanco);
+            font-size: 15px;
+        }
+
+        th, td {
+            padding: 14px 16px;
+        }
+
+        th {
+            background-color: var(--azul-oscuro);
+            color: var(--blanco);
+            font-weight: 700;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        tr {
+            border-bottom: 1px solid var(--azul-claro);
+            color: var(--azul-oscuro);
+        }
+
+        tr:hover {
+            background-color: #f0f7ff;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .badge-menudeo {
+            background-color: #0284c7;
+            color: var(--blanco);
+        }
+
+        .badge-mayoreo {
+            background-color: #e11d48;
+            color: var(--blanco);
+        }
+    </style>
+</head>
+<body>
+
+<!-- EFECTO COPOS DE NIEVE -->
+<div class="snow-container">
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❆</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+</div>
+
+<div class="container">
+    <!-- LOGO ENCERRADO -->
+    <div class="brand-header">
+        <div class="logo-encerrado">
+            <div class="logo-icon">❄️</div>
+            <div class="logo-text">Helados<br>Jamar</div>
+        </div>
+        <h2 class="brand-title">Registro</h2>
+    </div>
+
+    <!-- ENTRADA DE DATOS -->
+    <div class="form-group">
+        <label for="cantidad">Cantidad de piezas:</label>
+        <input type="number" id="cantidad" min="1" placeholder="0" oninput="calcularPrevisualizacion()">
+    </div>
+
+    <!-- INFORMACIÓN EN TIEMPO REAL -->
+    <div class="info-cards">
+        <div class="card" id="cardTipo">Tipo de Venta<span id="txtTipo">-</span></div>
+        <div class="card" id="cardTotal">Total Calculado<span id="txtTotal">$0.00</span></div>
+    </div>
+
+    <button onclick="agregarRegistro()">Guardar Registro</button>
+
+    <!-- HISTORIAL DE LOGS -->
+    <div class="history-section">
+        <h3>Registros Recientes</h3>
+        <div class="table-container">
+            <table id="tablaRegistros">
+                <thead>
+                    <tr>
+                        <th>Hora</th>
+                        <th>Cantidad</th>
+                        <th>Tipo</th>
+                        <th>P. Unitario</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Las filas aparecerán aquí dinámicamente -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calcularPrevisualizacion() {
+        const cantidad = parseInt(document.getElementById('cantidad').value);
+        const txtTipo = document.getElementById('txtTipo');
+        const txtTotal = document.getElementById('txtTotal');
+        const cardTotal = document.getElementById('cardTotal');
+
+        if (isNaN(cantidad) || cantidad <= 0) {
+            txtTipo.innerText = "-";
+            txtTotal.innerText = "$0.00";
+            txtTipo.style.color = "var(--azul-fuerte)";
+            cardTotal.classList.remove('active-mayoreo');
+            return;
+        }
+
+        if (cantidad >= 20) {
+            txtTipo.innerText = "Mayoreo";
+            txtTipo.style.color = "var(--rosa-pastel)";
+            txtTotal.innerText = `$${(cantidad * 4).toFixed(2)} MXN`;
+            cardTotal.classList.add('active-mayoreo');
+        } else {
+            txtTipo.innerText = "Menudeo";
+            txtTipo.style.color = "var(--azul-fuerte)";
+            txtTotal.innerText = `$${(cantidad * 5).toFixed(2)} MXN`;
+            cardTotal.classList.remove('active-mayoreo');
+        }
+    }
+
+    function agregarRegistro() {
+        const cantidadInput = document.getElementById('cantidad');
+        const cantidad = parseInt(cantidadInput.value);
+
+        if (isNaN(cantidad) || cantidad <= 0) {
+            alert("Por favor, introduce una cantidad válida.");
+            return;
+        }
+
+        const ahora = new Date();
+        const horaFormateada = ahora.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+        let tipo = "";
+        let precioUnitario = 0;
+        let claseBadge = "";
+
+        if (cantidad >= 20) {
+            tipo = "Mayoreo";
+            precioUnitario = 4;
+            claseBadge = "badge-mayoreo";
+        } else {
+            tipo = "Menudeo";
+            precioUnitario = 5;
+            claseBadge = "badge-menudeo";
+        }
+
+        const total = cantidad * precioUnitario;
+        const tabla = document.getElementById('tablaRegistros').getElementsByTagName('tbody')[0];
+        const nuevaFila = tabla.insertRow(0);
+
+        nuevaFila.innerHTML = `
+            <td><strong>${horaFormateada}</strong></td>
+            <td><strong>${cantidad} pz</strong></td>
+            <td><span class="badge ${claseBadge}">${tipo}</span></td>
+            <td>$${precioUnitario}.00</td>
+            <td><strong>$${total}.00 MXN</strong></td>
+        `;
+
+        cantidadInput.value = "";
+        calcularPrevisualizacion();
+        cantidadInput.focus();
+    }
+</script>
+
+</body>
+</html>
